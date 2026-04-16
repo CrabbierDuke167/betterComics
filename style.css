@@ -1,0 +1,660 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Jim+Nightshade&family=Lexend+Giga:wght@100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap');
+:root {
+    --primary-transition: all 0.25s ease;
+
+    /* page & overlay backgrounds */
+    --bg-page:                  #1a1a24;
+    --bg-overlay:               rgba(20, 20, 30, 0.862);
+
+    /* card glass surfaces */
+    --glass-card-from:          rgba(52, 49, 70, 0.78);
+    --glass-card-to:            rgba(28, 24, 48, 0.72);
+
+    /* purple glass (buttons, settings rows) */
+    --glass-purple-from:        rgba(120, 90, 200, 0.5);
+    --glass-purple-to:          rgba(50, 20, 110, 0.6);
+
+    /* teal glass (download btn) */
+    --glass-teal-from:          rgba(36, 67, 78, 0.55);
+    --glass-teal-to:            rgba(15, 40, 50, 0.65);
+
+    /* toggle off state */
+    --glass-toggle-off-from:    rgba(120, 90, 200, 0.35);
+    --glass-toggle-off-to:      rgba(30, 40, 60, 0.55);
+
+    /* toggle on state */
+    --glass-toggle-on-from:     rgba(80, 220, 200, 0.35);
+    --glass-toggle-on-to:       rgba(20, 80, 90, 0.6);
+
+    /* footer save button */
+    --glass-footer-bg:          rgba(60, 170, 170, 0.22);
+
+    /* text */
+    --text-primary:             #e6e5e9;
+    --text-muted:               #7b7985;
+    --text-dim:                 #474751;
+    --text-accent:              #a893c4;
+    --text-footer-btn:          #eaffff;
+
+    /* borders */
+    --border-subtle:            rgba(255, 255, 255, 0.08);
+    --border-medium:            rgba(255, 255, 255, 0.15);
+    --border-toggle:            rgba(255, 255, 255, 0.12);
+    --border-purple:            rgba(181, 120, 255, 0.779);
+    --border-teal-save:         rgba(80, 220, 200, 0.6);
+    --border-teal-download:     rgba(120, 220, 210, 0.25);
+    --border-teal-footer:       rgba(120, 240, 220, 0.28);
+
+    /* inset highlights */
+    --inset-xs:                 rgba(255, 255, 255, 0.05);
+    --inset-sm:                 rgba(255, 255, 255, 0.06);
+    --inset-md:                 rgba(255, 255, 255, 0.08);
+    --inset-lg:                 rgba(255, 255, 255, 0.10);
+
+    /* shadows */
+    --shadow-heavy:             rgba(0, 0, 0, 0.55);
+    --shadow-mid:               rgba(0, 0, 0, 0.45);
+    --shadow-regular:           rgba(0, 0, 0, 0.35);
+    --shadow-light:             rgba(0, 0, 0, 0.25);
+
+    /* glows */
+    --glow-teal-download:       rgba(90, 200, 190, 0.18);
+    --glow-teal-footer:         rgba(80, 220, 199, 0.118);
+
+    /* hover danger (back btn) */
+    --hover-danger-bg:          rgba(255, 80, 80, 0.12);
+
+    --calender-filter:           brightness(1.4) saturate(0.8) invert(1) opacity(0.35);
+}
+
+/* ─── light mode ──────────────────────────────────────────────────────────────
+   Complementary light palette using color theory:
+   · Dark navy/indigo backgrounds  →  pale lavender tints (same hue, high lightness)
+   · Deep purple glass fills       →  soft lilac at lower opacity
+   · Dark teal glass               →  bright desaturated cyan-mint tints
+   · Near-white text               →  near-black with same purple undertone
+   · Black shadows                 →  purple-tinted soft shadows
+   · Teal glows                    →  same hue, reduced opacity (won't wash out on light bg)
+   Activate by adding class="lightmode" to <body>
+   ─────────────────────────────────────────────────────────────────────────── */
+.light-mode {
+    --bg-page:                  #f0eef7;
+    --bg-overlay:               rgba(245, 243, 252, 0.92);
+
+    --glass-card-from:          rgba(220, 215, 240, 0.85);
+    --glass-card-to:            rgba(200, 195, 230, 0.80);
+
+    --glass-purple-from:        rgba(180, 155, 240, 0.35);
+    --glass-purple-to:          rgba(140, 100, 210, 0.30);
+
+    --glass-teal-from:          rgba(160, 210, 220, 0.45);
+    --glass-teal-to:            rgba(120, 185, 200, 0.40);
+
+    --glass-toggle-off-from:    rgba(180, 160, 230, 0.35);
+    --glass-toggle-off-to:      rgba(155, 155, 190, 0.30);
+
+    --glass-toggle-on-from:     rgba(60, 200, 175, 0.40);
+    --glass-toggle-on-to:       rgba(30, 155, 140, 0.45);
+
+    --glass-footer-bg:          rgba(80, 185, 175, 0.18);
+
+    --text-primary:             #1e1c2e;
+    --text-muted:               #5a5768;
+    --text-dim:                 #525158;
+    --text-accent:              #6b50a8;
+    --text-footer-btn:          #0d3335;
+
+    --border-subtle:            rgba(100, 90, 140, 0.14);
+    --border-medium:            rgba(90, 70, 130, 0.20);
+    --border-toggle:            rgba(90, 70, 130, 0.16);
+    --border-purple:            rgba(130, 70, 210, 0.65);
+    --border-teal-save:         rgba(30, 175, 160, 0.65);
+    --border-teal-download:     rgba(30, 165, 150, 0.38);
+    --border-teal-footer:       rgba(40, 185, 170, 0.38);
+
+    --inset-xs:                 rgba(255, 255, 255, 0.55);
+    --inset-sm:                 rgba(255, 255, 255, 0.60);
+    --inset-md:                 rgba(255, 255, 255, 0.65);
+    --inset-lg:                 rgba(255, 255, 255, 0.70);
+
+    --shadow-heavy:             rgba(80, 70, 120, 0.18);
+    --shadow-mid:               rgba(70, 60, 110, 0.15);
+    --shadow-regular:           rgba(60, 50, 100, 0.12);
+    --shadow-light:             rgba(50, 40, 90, 0.10);
+
+    --glow-teal-download:       rgba(30, 175, 165, 0.14);
+    --glow-teal-footer:         rgba(30, 165, 155, 0.10);
+
+    --hover-danger-bg:          rgba(220, 50, 50, 0.10);
+
+    --calender-filter:           brightness(1.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    font-family: "Roboto Flex", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: var(--bg-page);
+}
+
+/* other pages  */
+.pages {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.pages.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: var(--text-primary);
+    height: 90%;
+    width: 90%;
+    border-radius: 10px;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-overlay);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+        inset 0 1px 0 var(--inset-xs),
+        0 10px 40px var(--shadow-mid);
+}
+
+
+/* Home page  */
+.top-div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 300px;
+    max-width: 300px;
+    height: 400px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-card-from),
+        var(--glass-card-to)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+        0 12px 40px var(--shadow-heavy),
+        inset 0 1px 0 var(--inset-xs);
+    position: relative;
+    overflow: hidden;
+}
+
+.top-div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+        radial-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 2px 2px, 3px 3px, 1.5px 1.5px;
+    opacity: 0.45;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+.home-header {
+    text-align: center;    
+}
+
+.home-header > h1 {
+    color: var(--text-primary);
+    font-family: "Bitcount Grid Double", system-ui;
+    font-size: 1.6rem;
+    margin-top: 5rem;
+}
+
+.home-header > h6 {
+    font-family: "Lexend Giga", sans-serif;
+    font-size: 0.6rem;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-weight: light;
+    transition: all 0.25s ease
+}
+
+#save-bookmark-btn {
+    border: 1px solid var(--border-teal-save);
+    border-radius: 600px;
+    padding: 8px 11.5px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-purple-from),
+        var(--glass-purple-to));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-medium);
+    box-shadow: 0 8px 32px var(--shadow-light);
+    position: absolute;
+    top: 4.8%;
+    right: 20%;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.home-header img {
+    border: 1px solid var(--border-purple);
+    border-radius: 50%;
+    padding: 3px;
+    box-shadow:
+        0 12px 40px var(--shadow-heavy),
+        inset 0 1px 0 var(--inset-xs);
+    filter: brightness(1.8) invert(1) opacity(0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.main-div > #bookmarks-btn {
+    padding: 20px 30px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-purple-from),
+        var(--glass-purple-to));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid var(--border-medium);
+    box-shadow: 0 8px 32px var(--shadow-light);
+    cursor: pointer;
+    margin: 2rem 0 1.2rem 0;
+}
+
+.main-div > #download-btn {
+    padding: 20px 30px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-teal-from),
+        var(--glass-teal-to)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid var(--border-teal-download);
+    box-shadow:
+        0 8px 32px var(--shadow-regular),
+        0 0 18px var(--glow-teal-download),
+        inset 0 1px 0 var(--inset-sm);
+        cursor: pointer;
+}
+
+.main-div > #bookmarks-btn,
+.main-div > #download-btn {
+    color: var(--text-accent);
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    display: block;
+    padding-left: 3rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.main-div img {
+    position: absolute;
+    right: 72%;
+    top: 30%;
+    max-width: 30px;
+    max-height: 30px;
+    pointer-events: none;
+}
+
+.main-div > a {
+    position: absolute;
+    bottom: 5%;
+    right: 50%;
+    transform: translate(50%, -50%);
+    color: var(--text-muted);
+    filter: blur(0.5px) brightness(1.1) opacity(0.8);
+    font-weight: lighter;
+    transition: all 0.25s ease
+}
+
+/* Home page hovers  */
+.home-header img:hover{
+    transform: rotate(90deg);
+}
+
+.main-div > p:hover {
+    filter: brightness(1.6) opacity(0.8);
+}
+
+.main-div > a:hover {
+    filter: brightness(2);
+    font-weight: normal;
+}
+
+/* settings page  */
+.settings-div p , .bookmarks-div p {
+    transition: all 0.25s ease;
+}
+
+.settings-div p:hover, button:hover {
+    filter: brightness(1.4);
+}
+
+#save-bookmark-btn {
+    border: 1px solid var(--border-teal-save);
+    border-radius: 600px;
+    padding: 8px 11.5px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-purple-from),
+        var(--glass-purple-to));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-medium);
+    box-shadow: 0 8px 32px var(--shadow-light);
+    position: absolute;
+    top: 4.8%;
+    right: 20%;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+/* common css for secondary headers  */
+.secondary-header {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.secondary-header > h3 {
+    font-size: 1.8rem;
+    font-family: "Bitcount Grid Double", system-ui;
+    position: absolute;
+    left: 10%;
+}
+
+.secondary-header > h6 {
+    position: absolute;
+    left: 10%;
+    top: 18%;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-dim);
+    filter: brightness(1.4);
+}
+
+
+.secondary-header > span > img {
+    border: 1px solid var(--border-purple);
+    border-radius: 50%;
+    padding: 3px;
+    box-shadow:
+        0 12px 40px var(--shadow-heavy),
+        inset 0 1px 0 var(--inset-xs);
+    filter: brightness(1.8) invert(1) opacity(0.4);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    position: absolute;
+    top: 5%;
+    right: 5%;
+    transform: rotate(0deg);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.secondary-header img:hover {
+    transform: rotate(180deg);
+    background: var(--hover-danger-bg);
+}
+
+/* settings content  */
+.settings-content {
+    position: absolute;
+    max-height: 40%;
+    top: 25%;
+    right: -5%;
+    padding: 5px;
+    width: 100%;
+    border-radius: 10px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overflow-y: auto;
+    text-align: left;
+}
+.settings-content::-webkit-scrollbar {
+    display: none;
+}
+
+.settings-content > p {
+    margin-bottom: 1.4rem;
+    width: 90%;
+    padding: 15px 20px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-purple-from),
+        var(--glass-purple-to));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid var(--border-medium);
+    box-shadow: 0 8px 32px var(--shadow-light);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+/* toogle switches  */
+input[type="checkbox"] {
+    display: none;
+}
+
+.settings-btn-label {
+    width: 3rem;
+    height: 1.5rem;
+    display: inline-block;
+    border-radius: 999px;
+    background: linear-gradient(
+        135deg,
+        var(--glass-toggle-off-from),
+        var(--glass-toggle-off-to)
+    );
+    border: 1px solid var(--border-toggle);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+        inset 0 1px 0 var(--inset-md),
+        0 8px 20px var(--shadow-regular);
+    cursor: pointer;
+    position: absolute;
+    right: 10%;
+    bottom: 25%;
+    transition: all 0.25s ease;
+}
+
+.settings-btn-label::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 3px;
+    transform: translateY(-50%);
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: rgba(230, 230, 240, 0.9);
+    box-shadow:
+        0 4px 10px var(--shadow-regular);
+    transition: all 0.25s ease;
+}
+
+#extension-on-off-btn:checked + .settings-btn-label,
+#auto-bookmark-on-off-btn:checked + .settings-btn-label {
+    background: linear-gradient(
+        135deg,
+        var(--glass-toggle-on-from),
+        var(--glass-toggle-on-to)
+    );
+}
+
+#extension-on-off-btn:checked + .settings-btn-label::after,
+#auto-bookmark-on-off-btn:checked + .settings-btn-label::after {
+    left: calc(100% - 1.25rem);
+}
+
+footer {
+    position: absolute;
+    display: flex;
+    gap: 1rem;
+    width: fit-content;
+    height: 25%;
+    margin: 0 auto;
+    display: flex;
+    bottom: 10%;
+    left: 7%;
+    text-align: center;
+}
+
+footer > p {
+    color: var(--text-dim);
+    font-weight: 800;
+    font-size: 12px;
+    filter: brightness(1.4);
+    position: absolute;
+    width: fit-content;
+    left: 3%;
+    top: 12%;
+    cursor: pointer;
+}
+
+footer > button {
+    width: fit-content;
+    height: fit-content;
+    margin-top: 3rem;
+    display: block;
+    padding: 10px 32px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    background: var(--glass-footer-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 10px;
+    border: 1px solid var(--border-teal-footer);
+    color: var(--text-footer-btn);
+    box-shadow:
+        0 12px 32px var(--shadow-regular),
+        0 0 22px var(--glow-teal-footer),
+        inset 0 1px 0 var(--inset-lg);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* bookmarks page  */
+#delete-bookmarks-btn {
+    position: fixed;
+    bottom: 0%;
+    display: block;
+    width: 100%;
+    border-radius: 0 0 10px 10px;
+    font: "Lexend Giga", sans-serif;
+    font-weight: 600;
+    padding: 3px 0;
+    cursor: pointer;
+}
+
+.bookmark-cards-holder {
+    max-width: 88%;
+    max-height: 70%;
+    margin: 3.4rem auto;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    gap: 25px;
+    scrollbar-width: 1px;
+    scroll-behavior: smooth;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.bookmark-cards-holder:hover ~ #delete-bookmarks-btn {
+    opacity: 0;
+}
+
+.bookmark-cards-holder::-webkit-scrollbar {
+    display: none;
+    display: none;
+}
+
+.bookmark-card {
+    display: flex;
+    text-align: left;
+    padding: 8px 20px;
+    flex-direction: column;
+    background: linear-gradient(
+        135deg,
+        var(--glass-card-from),
+        var(--glass-card-to)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+        0 12px 40px var(--shadow-heavy),
+        inset 0 1px 0 var(--inset-xs);
+}
+
+.bookmark-card h5 {
+    color: var(--text-primary);
+    font-family: "Jim Nightshade", cursive;
+    font-size: 16px;
+}
+
+.bookmark-card p {
+    font-size: 12px;
+    font-weight: 280;
+    font-family: "Lexend Giga", sans-serif;
+}
+
+.bookmark-card h6 {
+    position: absolute;
+    bottom: 12%;
+    right: 6%;
+}
+
+.bookmark-card h6 > img {
+    max-width: 10px;
+    max-height: 10px;
+    filter: var(--calender-filter);
+    position: absolute;
+    left: -41%;
+    bottom: -5%;
+}

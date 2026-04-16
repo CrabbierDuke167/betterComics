@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>betterComics</title>
+</head>
+<body>
+    <div class="top-div">
+        <header class="home-header">
+            <h1>BetterComics&lt;3</h1>
+            <h6>IMMERSIVE READING</h6>
+            <span class="settings-btn"><img class="settings-btn" src="./assets/settings.svg"></span>
+            <button id="save-bookmark-btn">✚</button>
+        </header>
+        <div class="main-div">
+            <p id="bookmarks-btn"><img src="./assets/bookmark.svg"> Bookmarks</p>
+            <p id="download-btn"><img src="./assets/download.svg"> Download</p>
+            <a href="https://github.com/CrabbierDuke167" target="_blank">&lt; About us &gt;</a>
+        </div>   
+        <!-- dynamic ui -->
+        <!-- bookmarks -->
+         <div class="bookmarks-div pages">
+            <header class="secondary-header">
+                <h3>Bookmarks</h3>
+                <h6>SAVED READING POSITIONS</h6>
+                <span class="close-btn"><img class="close-btn" src="./assets/x.svg"></span>
+            </header>
+            <div class="bookmark-cards-holder">
+            </div>
+            <button id="delete-bookmarks-btn" style="transition: all 0.25s ease;">DELETE ✖</button>
+         </div>
+        <!-- setting -->
+         <div class="settings-div pages">
+            <header class="secondary-header">
+                <h3>Settings</h3>
+                <h6>PREFERENCES</h6>
+                <span class="close-settings-btn"><img class="close-settings-btn" src="./assets/x.svg"></span>
+            </header>
+            <div class="settings-content">
+                <p>Extension <input type="checkbox" id="extension-on-off-btn"><label for="extension-on-off-btn" class="settings-btn-label"></label></p>
+                
+                <p>Auto Bookmark <input type="checkbox" id="auto-bookmark-on-off-btn"><label for="auto-bookmark-on-off-btn" class="settings-btn-label"></label></p>
+                
+                <p><b>BetterComics v1</b><br><br>
+                        A minimal immersive comic reading extension designed with a glass UI system for distraction-free experience.<br><br>
+
+                        <b>Basic features</b><br>
+                        &#8226; Bookmarks system to save reading positions<br>
+                        &#8226; Download support for offline access<br>
+                        &#8226; Settings panel for customization<br>
+                        &#8226; Clean popup based UI with smooth transitions<br><br>
+
+                        <b>How to use</b><br>
+                        &#8226; Click "Bookmarks" to view saved pages<br>
+                        &#8226; Click "Settings" icon for preferences<br>
+                        &#8226; Use close button (&#215;) to exit panels<br><br>
+
+                        <b>Delete controls</b><br>
+                        &#8226; Single click delete button &#8594; remove last saved bookmark<br>
+                        &#8226; Double click delete button &#8594; clear all bookmarks<br><br>
+
+                        <b>Note from <span style="color: teal;">CrabbierDuke167</span></b><br>
+                        This is an early version (v1). The system is still evolving with improvements in UI fluidity, bookmark intelligence, and reading flow optimization.</p>
+            </div>
+            <footer>
+                <p>THEME</p>
+                <button id="dark-mode-btn">Dark</button>
+                <button id="light-mode-btn">Light</button>
+            </footer>
+         </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "betterComics",
+  "version": "0.1.0",
+
+  "description": "Loads and cleans comic pages for better reading",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "*://readcomiconline.li/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["*://readcomiconline.li/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icon.png",
+      "32": "assets/icon.png"
+    }
+  },
+
+  "icons": {
+    "16": "assets/icon.png",
+    "32": "assets/icon.png",
+    "48": "assets/icon.png",
+    "128": "assets/icon.png"
+  }
+}
